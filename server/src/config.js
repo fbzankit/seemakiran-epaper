@@ -15,8 +15,8 @@ export const config = {
   maxPdfMb: Number(process.env.MAX_PDF_MB || 100),
   uploadDir: path.resolve(root, process.env.UPLOAD_DIR || './uploads'),
   clientDist: path.resolve(root, '../client/dist'),
-  // GA4 "Measurement ID" (G-XXXXXXXXXX). Empty = no tracking.
-  gaMeasurementId: (process.env.GA_MEASUREMENT_ID || '').trim().toUpperCase(),
+  // Google Tag Manager container ID (GTM-XXXXXXX). Empty = no tracking.
+  gtmContainerId: (process.env.GTM_CONTAINER_ID || '').trim().toUpperCase(),
   // Search Console "HTML tag" method: only the content="..." value.
   googleSiteVerification: (process.env.GOOGLE_SITE_VERIFICATION || '').trim(),
   r2: {
@@ -43,9 +43,9 @@ if (config.storageDriver === 'r2' && !config.r2.publicBaseUrl) {
   process.exit(1);
 }
 
-if (config.gaMeasurementId && !/^G-[A-Z0-9]+$/.test(config.gaMeasurementId)) {
-  console.error('GA_MEASUREMENT_ID should look like G-XXXXXXXXXX — Google Analytics is off.');
-  config.gaMeasurementId = '';
+if (config.gtmContainerId && !/^GTM-[A-Z0-9]+$/.test(config.gtmContainerId)) {
+  console.error('GTM_CONTAINER_ID should look like GTM-XXXXXXX — Google Tag Manager is off.');
+  config.gtmContainerId = '';
 }
 
 if (!config.jwtSecret || config.jwtSecret.startsWith('change-me')) {

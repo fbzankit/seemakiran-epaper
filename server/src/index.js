@@ -10,7 +10,7 @@ import { connectDb } from './db.js';
 import publicRoutes from './routes/public.js';
 import authRoutes from './routes/auth.js';
 import adminRoutes from './routes/admin.js';
-import { pageHead, robotsTxt, sitemapXml } from './lib/seo.js';
+import { pageHead, robotsTxt, sitemapXml, analyticsNoscript } from './lib/seo.js';
 
 const app = express();
 app.set('trust proxy', 1);
@@ -43,7 +43,8 @@ if (fs.existsSync(indexFile)) {
     try {
       const template = await fs.promises.readFile(indexFile, 'utf8'); // re-read so a new build needs no restart
       const { status, head } = await pageHead(req);
-      res.status(status).set('Cache-Control', 'no-cache').type('html').send(template.replace(/<title>.*?<\/title>/s, () => head));
+      const html = template.replace(/<title>.*?<\/title>/s, () => head).replace('<body>', () => `<body>${analyticsNoscript()}`);
+      res.status(status).set('Cache-Control', 'no-cache').type('html').send(html);
     } catch (err) { next(err); }
   });
 } else {
