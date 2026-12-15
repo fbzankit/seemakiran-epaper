@@ -10,10 +10,7 @@ import { connectDb } from './db.js';
 import publicRoutes from './routes/public.js';
 import authRoutes from './routes/auth.js';
 import adminRoutes from './routes/admin.js';
-import { getSettings } from './models/Setting.js';
-import { Edition } from './models/Edition.js';
-import { escapeHtml, hiDate, publicUrl } from './lib/util.js';
-import { fileUrl } from './lib/serialize.js';
+import { pageHead, robotsTxt, sitemapXml } from './lib/seo.js';
 
 const app = express();
 app.set('trust proxy', 1);
@@ -35,22 +32,18 @@ app.use('/api/admin', adminRoutes);
 app.use('/api', publicRoutes);
 app.use('/api', (req, res) => res.status(404).json({ message: 'Not found' }));
 
-// React build + share-friendly meta tags for WhatsApp/Facebook previews.
+app.get('/robots.txt', robotsTxt);
+app.get('/sitemap.xml', sitemapXml);
+
+// React build + share-friendly meta tags for Google and WhatsApp/Facebook previews.
 const indexFile = path.join(config.clientDist, 'index.html');
 if (fs.existsSync(indexFile)) {
   app.use(express.static(config.clientDist, { index: false, maxAge: '7d', setHeaders: (res, p) => { if (p.includes(`${path.sep}assets${path.sep}`)) res.set('Cache-Control', 'public, max-age=31536000, immutable'); } }));
   app.get(/^(?!\/(api|uploads)\/).*/, async (req, res, next) => {
     try {
       const template = await fs.promises.readFile(indexFile, 'utf8'); // re-read so a new build needs no restart
-      const s = await getSettings();
-      let title = `${s.siteNameHi} ई-पेपर`, desc = `${s.siteNameHi} (${s.siteNameEn}) — ${s.tagline}। रोज़ का ई-पेपर ऑनलाइन पढ़ें और PDF डाउनलोड करें।`, image = '';
-      const m = /^\/epaper\/(\d{4}-\d{2}-\d{2})/.exec(req.path);
-      const e = m ? await Edition.findOne({ date: m[1], status: 'published' }) : await Edition.findOne({ status: 'published' }).sort({ date: -1 });
-      if (m && e) { title = `${s.siteNameHi} ई-पेपर — ${hiDate(e.date)}`; desc = `${s.siteNameHi} का ${hiDate(e.date)} का ई-पेपर${e.title ? ' — ' + e.title : ''}। ऑनलाइन पढ़ें या PDF डाउनलोड करें।`; }
-      // WhatsApp/Facebook need an absolute URL; fileUrl is already absolute on R2.
-      if (e?.coverPath) { const u = fileUrl(e.coverPath); image = /^https?:\/\//i.test(u) ? u : publicUrl(req) + u; }
-      const meta = `<title>${escapeHtml(title)}</title><meta name="description" content="${escapeHtml(desc)}"><meta property="og:type" content="website"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(desc)}"><meta property="og:url" content="${escapeHtml(publicUrl(req) + req.originalUrl)}">${image ? `<meta property="og:image" content="${escapeHtml(image)}"><meta name="twitter:card" content="summary_large_image">` : ''}`;
-      res.set('Cache-Control', 'no-cache').type('html').send(template.replace(/<title>.*?<\/title>/s, meta));
+      const { status, head } = await pageHead(req);
+      res.status(status).set('Cache-Control', 'no-cache').type('html').send(template.replace(/<title>.*?<\/title>/s, () => head));
     } catch (err) { next(err); }
   });
 } else {

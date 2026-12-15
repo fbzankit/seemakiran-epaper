@@ -15,6 +15,10 @@ export const config = {
   maxPdfMb: Number(process.env.MAX_PDF_MB || 100),
   uploadDir: path.resolve(root, process.env.UPLOAD_DIR || './uploads'),
   clientDist: path.resolve(root, '../client/dist'),
+  // GA4 "Measurement ID" (G-XXXXXXXXXX). Empty = no tracking.
+  gaMeasurementId: (process.env.GA_MEASUREMENT_ID || '').trim().toUpperCase(),
+  // Search Console "HTML tag" method: only the content="..." value.
+  googleSiteVerification: (process.env.GOOGLE_SITE_VERIFICATION || '').trim(),
   r2: {
     accountId: (process.env.R2_ACCOUNT_ID || '').trim(),
     accessKeyId: (process.env.R2_ACCESS_KEY_ID || '').trim(),
@@ -37,6 +41,11 @@ config.storageDriver = (config.r2.bucket && config.r2.accessKeyId && config.r2.s
 if (config.storageDriver === 'r2' && !config.r2.publicBaseUrl) {
   console.error('R2 is configured but R2_PUBLIC_BASE_URL is missing — the website cannot build image/PDF links without it.');
   process.exit(1);
+}
+
+if (config.gaMeasurementId && !/^G-[A-Z0-9]+$/.test(config.gaMeasurementId)) {
+  console.error('GA_MEASUREMENT_ID should look like G-XXXXXXXXXX — Google Analytics is off.');
+  config.gaMeasurementId = '';
 }
 
 if (!config.jwtSecret || config.jwtSecret.startsWith('change-me')) {
