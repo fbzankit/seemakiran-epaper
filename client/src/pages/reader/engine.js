@@ -154,8 +154,41 @@ export function createReader(C) {
   }
 
   const go = (n) => { if (pdf) { zoom = 1; show(n); } };
-  const nextPage = () => { const l = pagesInView(current); if (l[l.length - 1] < total) go(l[l.length - 1] + 1); };
-  const prevPage = () => { if (current > 1) go(current - (spread ? 2 : 1)); };
+  const nextPage = () => { const l = pagesInView(current); if (l[l.length - 1] < total) turnTo(l[l.length - 1] + 1, 1); };
+  const prevPage = () => { if (current > 1) turnTo(current - (spread ? 2 : 1), -1); };
+
+  /* Flips the outgoing edge page over like a real newspaper page, revealing the new
+     content underneath. Falls back to a plain swap when nothing is on screen yet,
+     while zoomed in, or when the visitor prefers reduced motion. */
+  const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function turnTo(targetN, direction) {
+    if (!pdf) return;
+    zoom = 1;
+    if (reduceMotion()) { show(targetN); return; }
+    const pgs = [...sheet.querySelectorAll('.pg')];
+    const leaf = direction > 0 ? pgs[pgs.length - 1] : pgs[0];
+    const canvas = leaf && leaf.querySelector('canvas');
+    if (!leaf || !canvas) { show(targetN); return; }
+
+    const wrap = stage.parentElement;
+    const wrapRect = wrap.getBoundingClientRect();
+    const leafRect = leaf.getBoundingClientRect();
+    const overlay = document.createElement('div');
+    overlay.className = 'flip-pg ' + (direction > 0 ? 'flip-next' : 'flip-prev');
+    overlay.style.left = (leafRect.left - wrapRect.left) + 'px';
+    overlay.style.top = (leafRect.top - wrapRect.top) + 'px';
+    overlay.style.width = leafRect.width + 'px';
+    overlay.style.height = leafRect.height + 'px';
+    overlay.appendChild(canvas); // move the live canvas, no re-render needed
+    wrap.appendChild(overlay);
+
+    show(targetN); // new content renders into `sheet`, underneath the overlay
+
+    requestAnimationFrame(() => requestAnimationFrame(() => overlay.classList.add('is-animating')));
+    const cleanup = () => overlay.remove();
+    overlay.addEventListener('transitionend', cleanup, { once: true });
+    setTimeout(cleanup, 650);
+  }
 
   /* ------------------------------------------------------------------ zoom */
   function setZoom(z, cx, cy) {

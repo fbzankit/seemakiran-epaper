@@ -87,13 +87,13 @@ function ReaderInner({ date }) {
             {ed?.nextDate ? <Link className="rbtn" to={`/epaper/${ed.nextDate}`} title={`अगला अंक: ${hiDate(ed.nextDate)}`} aria-label="अगला अंक"><Icon name="right" /></Link> : <span className="rbtn is-disabled"><Icon name="right" /></span>}
           </div>
           <div className="rbar-group rbar-tools">
+            <button className="rbtn rbtn-share" type="button" id="btnShare" title="शेयर करें" aria-label="शेयर करें"><Icon name="share" /><span className="rbtn-txt">शेयर करें</span></button>
             <button className={'rbtn' + (window.innerWidth >= 1200 ? ' is-on' : '')} type="button" id="btnThumbs" title="सभी पेज" aria-label="सभी पेज"><Icon name="grid" /></button>
             <button className="rbtn hide-sm" type="button" id="btnSpread" title="एक / दो पेज" aria-label="एक या दो पेज"><span className="when-single"><Icon name="spread" /></span><span className="when-spread"><Icon name="single" /></span></button>
             <button className="rbtn hide-sm" type="button" id="btnZoomOut" title="छोटा करें" aria-label="छोटा करें"><Icon name="zoomout" /></button>
             <span className="rzoom" id="zoomLabel">100%</span>
             <button className="rbtn hide-sm" type="button" id="btnZoomIn" title="बड़ा करें" aria-label="बड़ा करें"><Icon name="zoomin" /></button>
             <button className="rbtn rbtn-clip" type="button" id="btnClip" title="ख़बर क्लिप करें" aria-label="ख़बर क्लिप करें"><Icon name="scissors" /><span className="rbtn-txt">क्लिप</span></button>
-            <button className="rbtn" type="button" id="btnShare" title="शेयर करें" aria-label="शेयर करें"><Icon name="share" /></button>
             <a className="rbtn" href={`/api/editions/${date}/download`} title="PDF डाउनलोड" aria-label="PDF डाउनलोड"><Icon name="download" /></a>
             <button className="rbtn hide-sm" type="button" id="btnFull" title="फ़ुल स्क्रीन" aria-label="फ़ुल स्क्रीन"><Icon name="full" /></button>
           </div>
