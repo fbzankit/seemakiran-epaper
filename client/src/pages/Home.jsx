@@ -75,49 +75,54 @@ function Calendar({ dates, today, current }) {
 function Hero({ home, dates }) {
   const { latest, prev } = home;
   const { settings: s, waLink, telLink } = useSite();
-  const [showCal, setShowCal] = useState(false);
   if (!latest) return (
     <section className="hero"><div className="wrap"><div className="clay empty"><h1>जल्द आ रहा है</h1><p>ई-पेपर का पहला अंक जल्द ही यहाँ उपलब्ध होगा।</p></div></div></section>
   );
   const isToday = latest.date === home.today;
   return (
     <section className="hero">
-      <div className="wrap">
-        <div className="spot">
-          <div className="spot-info">
-            <span className="pill"><i className="dot" />{isToday ? 'आज की ताज़ा ख़बर' : 'नवीनतम अंक'}</span>
-            <h1 className="hero-date">{hiDayMonth(latest.date)}<small>{latest.date.slice(0, 4)} · {hiDay(latest.date)}</small></h1>
-            {latest.title && <p className="hero-title">✨ {latest.title}</p>}
-            <p className="spot-meta">{latest.pages ? `${latest.pages} पेज · ` : ''}कुल {home.total} अंक प्रकाशित</p>
-            <Link className="spot-cta" to={`/epaper/${latest.date}`}>
-              <span className="spot-cta-ic"><Icon name="book" size={24} /></span>
+      <div className="band">
+        <div className="wrap band-grid">
+          <div>
+            <span className="eyebrow"><i className="dot" />{isToday ? 'आज की ताज़ा ख़बर' : 'नवीनतम अंक'}</span>
+            <h1 className="band-date">{hiDayMonth(latest.date)}<small>{latest.date.slice(0, 4)} · {hiDay(latest.date)}</small></h1>
+            {latest.title && <p className="band-title">✨ {latest.title}</p>}
+            <p className="band-meta">{latest.pages ? `${latest.pages} पेज · ` : ''}कुल {home.total} अंक प्रकाशित</p>
+            <Link className="band-cta" to={`/epaper/${latest.date}`}>
+              <Icon name="book" size={22} />
               पूरा अख़बार पढ़ें
               <Icon name="arrow" />
             </Link>
-            {prev && <Link className="hero-prev" to={`/epaper/${prev.date}`}>← पिछला अंक · {hiDate(prev.date)}</Link>}
+            {prev && <Link className="band-prev" to={`/epaper/${prev.date}`}>← पिछला अंक · {hiDate(prev.date)}</Link>}
           </div>
 
-          <Link className="spot-cover" to={`/epaper/${latest.date}`} aria-label="अख़बार खोलें">
-            {prev?.coverUrl && <img className="cover-back" src={prev.coverUrl} alt="" loading="lazy" />}
-            {latest.coverUrl
-              ? <img className="cover-front" src={latest.coverUrl} alt={`${hiDate(latest.date)} का मुखपृष्ठ`} />
-              : <div className="cover-front cover-placeholder"><img src="/brand/logo-full.png" alt={s.siteNameHi} /></div>}
-            {isToday && <span className="badge-new">नया<small>आज</small></span>}
-            <span className="spot-overlay"><Icon name="book" size={18} />पढ़ने के लिए टैप करें</span>
+          <Link className="band-cover" to={`/epaper/${latest.date}`} aria-label="अख़बार खोलें">
+            <div className="band-cover-frame">
+              {latest.coverUrl
+                ? <img src={latest.coverUrl} alt={`${hiDate(latest.date)} का मुखपृष्ठ`} />
+                : <div className="cover-placeholder"><img src="/brand/logo-full.png" alt={s.siteNameHi} /></div>}
+              {isToday && <span className="band-badge">नया<small>आज</small></span>}
+            </div>
           </Link>
         </div>
+      </div>
 
-        <div className="util">
-          <button type="button" className={'util-cal-btn' + (showCal ? ' is-open' : '')} onClick={() => setShowCal((v) => !v)} aria-expanded={showCal}>
-            <Icon name="calendar" size={18} /> पुरानी तारीख़ से पढ़ें <span className="util-chev"><Icon name="right" size={14} /></span>
-          </button>
-          <div className="util-icons">
-            <a className="uic uic-wa" href={waLink(`नमस्ते ${s.siteNameHi}, `)} target="_blank" rel="noopener" title="WhatsApp पर चैट" aria-label="WhatsApp पर चैट"><Icon name="whatsapp" size={20} /></a>
-            <a className="uic uic-call" href={telLink} title="कॉल करें" aria-label="कॉल करें"><Icon name="phone" size={20} /></a>
-            <a className="uic uic-dl" href={latest.downloadUrl} title="PDF डाउनलोड करें" aria-label="PDF डाउनलोड करें"><Icon name="download" size={20} /></a>
+      <div className="wrap">
+        <div className="clay quickcard">
+          <div className="quickcard-cal">{dates && <Calendar dates={dates} today={home.today} current={latest.date} />}</div>
+          <div className="quickcard-divider" />
+          <div className="quickcard-actions">
+            <a className="qpill qp-wa" href={waLink(`नमस्ते ${s.siteNameHi}, `)} target="_blank" rel="noopener">
+              <span className="qpill-ic"><Icon name="whatsapp" size={18} /></span>WhatsApp पर चैट
+            </a>
+            <a className="qpill qp-call" href={telLink}>
+              <span className="qpill-ic"><Icon name="phone" size={18} /></span>कॉल करें
+            </a>
+            <a className="qpill qp-dl" href={latest.downloadUrl}>
+              <span className="qpill-ic"><Icon name="download" size={18} /></span>PDF डाउनलोड करें
+            </a>
           </div>
         </div>
-        {showCal && dates && <div className="util-cal-pop">{<Calendar dates={dates} today={home.today} current={latest.date} />}</div>}
       </div>
     </section>
   );
@@ -242,7 +247,7 @@ export default function Home() {
   }, []);
   useEffect(() => { if (s.siteNameHi) document.title = `${s.siteNameHi} ई-पेपर — ${home?.latest ? hiDate(home.latest.date) : 'आज का अख़बार'}`; }, [s.siteNameHi, home]);
 
-  if (!home) return <main className="hero"><div className="wrap spot"><div className="skel" /><div className="skel" /></div></main>;
+  if (!home) return <main className="hero"><div className="band"><div className="wrap band-grid"><div className="skel" /><div className="skel" /></div></div></main>;
   return (
     <main>
       {home.today && <DateStrip home={home} />}
