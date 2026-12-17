@@ -2,8 +2,14 @@ import { Link } from 'react-router-dom';
 import Icon from './Icon.jsx';
 import { useSite } from '../SiteContext.jsx';
 
+const DESIGNER_EMAIL = 'ankit03992@gmail.com';
+
 export default function Footer() {
-  const { settings: s, openContact, waLink, telLink } = useSite();
+  const { settings: s, openContact, waLink, telLink, toast } = useSite();
+  const copyDesignerEmail = async (e) => {
+    try { await navigator.clipboard.writeText(DESIGNER_EMAIL); toast('ईमेल कॉपी हो गया: ' + DESIGNER_EMAIL); }
+    catch (_) { e.preventDefault(); prompt('ईमेल कॉपी करें', DESIGNER_EMAIL); }
+  };
   return (
     <footer className="site-foot">
       <div className="wrap">
@@ -11,6 +17,7 @@ export default function Footer() {
           <div className="foot-in">
             <div className="foot-brand">
               <span className="foot-logo"><img src={s.logoUrl || '/brand/logo-full.png'} alt={s.siteNameHi} /></span>
+              <span className="foot-since">📰 1981 से प्रकाशित</span>
               <p>{s.tagline} — हर सुबह आपके हाथ में, अब आपकी स्क्रीन पर भी।</p>
               <div className="foot-social">
                 {s.facebookUrl && <a className="soc soc-fb" href={s.facebookUrl} target="_blank" rel="noopener" aria-label="Facebook"><Icon name="facebook" /></a>}
@@ -34,7 +41,7 @@ export default function Footer() {
           </div>
           <div className="foot-copy">
             © {new Date().getFullYear()} {s.siteNameHi} ({s.siteNameEn})। सर्वाधिकार सुरक्षित।
-            <span className="foot-credit">Designed By: <a href="mailto:ankit03992@gmail.com">Ankit Sukhija</a></span>
+            <span className="foot-credit">Designed By: <a href={`mailto:${DESIGNER_EMAIL}`} onClick={copyDesignerEmail}>Ankit Sukhija</a></span>
           </div>
         </div>
       </div>

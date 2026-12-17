@@ -56,7 +56,7 @@ export async function pageHead(req) {
   const found = isLatest || !!e;
 
   let title = `${s.siteNameHi} ई-पेपर`;
-  let desc = `${s.siteNameHi} (${s.siteNameEn}) — ${s.tagline}। रोज़ का ई-पेपर ऑनलाइन पढ़ें और PDF डाउनलोड करें।`;
+  let desc = `${s.siteNameHi} (${s.siteNameEn}) — 1981 से प्रकाशित। ${s.tagline}। रोज़ का ई-पेपर ऑनलाइन पढ़ें और PDF डाउनलोड करें।`;
   if (dated && e) {
     title += ` — ${hiDate(e.date)}`;
     desc = `${s.siteNameHi} (${s.siteNameEn}) का ${hiDate(e.date)} का ई-पेपर${e.title ? ' — ' + e.title : ''}। ऑनलाइन पढ़ें या PDF डाउनलोड करें।`;
