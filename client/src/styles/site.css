@@ -148,7 +148,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .sqbtn { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: var(--r-lg); text-decoration: none; color: #fff; font-weight: 800; font-size: 13px; box-shadow: var(--clay); transition: transform .15s; }
 .sqbtn:hover { transform: translateY(-3px); }
 .sq-wa { background: var(--wa); } .sq-call { background: var(--call); } .sq-dl { background: var(--red); }
-@media (min-width: 1200px) { .sqbtn { aspect-ratio: auto; flex-direction: row; padding: 16px; justify-content: flex-start; gap: 12px; } }
 
 .hero-cover-wrap { position: relative; display: grid; place-items: center; padding: 22px; border-radius: var(--r-xl); background: linear-gradient(145deg, #ffe7da, #ffd2bf); box-shadow: var(--clay); overflow: hidden; min-height: 360px; }
 .hero-cover-wrap::before { content: ''; position: absolute; width: 70%; aspect-ratio: 1; border-radius: 50%; background: rgba(255, 255, 255, .45); top: -20%; right: -20%; }
