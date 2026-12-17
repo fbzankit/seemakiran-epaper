@@ -142,8 +142,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @media (min-width: 768px) { .hero-row { grid-template-columns: 1fr 1fr; grid-template-areas: "cover cover" "cal actions"; align-items: start; } }
 @media (min-width: 1200px) { .hero-row { grid-template-columns: .95fr 1.1fr .85fr; grid-template-areas: "cal cover actions"; gap: 28px; } }
 .hero-row-cal { grid-area: cal; }
-.hero-row-actions { grid-area: actions; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-content: start; }
-@media (min-width: 1200px) { .hero-row-actions { grid-template-columns: 1fr; } }
+.hero-row-actions { grid-area: actions; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 20px; align-content: center; height: fit-content; }
 
 .sqbtn { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: var(--r-lg); text-decoration: none; color: #fff; font-weight: 800; font-size: 13px; box-shadow: var(--clay); transition: transform .15s; }
 .sqbtn:hover { transform: translateY(-3px); }

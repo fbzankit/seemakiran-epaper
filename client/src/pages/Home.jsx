@@ -104,7 +104,7 @@ function Hero({ home, dates }) {
             <Link className="hero-cover-cap" to={`/epaper/${latest.date}`}>{latest.pages ? `${latest.pages} पेज · ` : ''}आज का अख़बार पढ़ें <Icon name="arrow" size={16} /></Link>
           </div>
 
-          <div className="hero-row-actions">
+          <div className="clay hero-row-actions">
             <a className="sqbtn sq-wa" href={waLink(`नमस्ते ${s.siteNameHi}, `)} target="_blank" rel="noopener" title="WhatsApp पर चैट" aria-label="WhatsApp पर चैट"><Icon name="whatsapp" size={26} /><small>WhatsApp</small></a>
             <a className="sqbtn sq-call" href={telLink} title="कॉल करें" aria-label="कॉल करें"><Icon name="phone" size={26} /><small>कॉल करें</small></a>
             <a className="sqbtn sq-dl" href={latest.downloadUrl} title="PDF डाउनलोड करें" aria-label="PDF डाउनलोड करें"><Icon name="download" size={26} /><small>PDF</small></a>
