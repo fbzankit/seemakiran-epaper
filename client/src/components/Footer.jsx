@@ -34,7 +34,7 @@ export default function Footer() {
           </div>
           <div className="foot-copy">
             © {new Date().getFullYear()} {s.siteNameHi} ({s.siteNameEn})। सर्वाधिकार सुरक्षित।
-            <span className="foot-credit">Designed By: Ankit Sukhija (<a href="mailto:ankit03992@gmail.com">ankit03992@gmail.com</a>)</span>
+            <span className="foot-credit">Designed By: <a href="mailto:ankit03992@gmail.com">Ankit Sukhija</a> (ankit03992@gmail.com)</span>
           </div>
         </div>
       </div>
