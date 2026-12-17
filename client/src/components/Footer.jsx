@@ -17,7 +17,7 @@ export default function Footer() {
           <div className="foot-in">
             <div className="foot-brand">
               <span className="foot-logo"><img src={s.logoUrl || '/brand/logo-full.png'} alt={s.siteNameHi} /></span>
-              <span className="foot-since">📰 1981 से प्रकाशित</span>
+              <span className="foot-since"><Icon name="book" size={14} /> 1981 से प्रकाशित</span>
               <p>{s.tagline} — हर सुबह आपके हाथ में, अब आपकी स्क्रीन पर भी।</p>
               <div className="foot-social">
                 {s.facebookUrl && <a className="soc soc-fb" href={s.facebookUrl} target="_blank" rel="noopener" aria-label="Facebook"><Icon name="facebook" /></a>}
