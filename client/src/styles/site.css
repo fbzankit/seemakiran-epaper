@@ -269,7 +269,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .foot-col h3 { color: #fff; margin: 0 0 4px; font-size: 17px; }
 .foot-col a, .foot-col span { text-decoration: none; display: flex; gap: 8px; align-items: flex-start; }
 .foot-col a:hover { color: #fff; }
-.foot-copy { border-top: 1px solid #4a3c35; margin-top: 26px; padding-top: 18px; font-size: 13px; color: #a8998e; }
+.foot-copy { border-top: 1px solid #4a3c35; margin-top: 26px; padding-top: 18px; font-size: 13px; color: #a8998e; display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: space-between; }
+.foot-credit a { color: #a8998e; }
+.foot-credit a:hover { color: #fff; }
 
 /* ---------------------------------------------------------------- floating contact */
 .fab { position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 50; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }

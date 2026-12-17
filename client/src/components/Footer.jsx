@@ -32,7 +32,10 @@ export default function Footer() {
               <a href="#contact" onClick={(e) => { e.preventDefault(); openContact(); }}>संपर्क फ़ॉर्म</a>
             </div>
           </div>
-          <div className="foot-copy">© {new Date().getFullYear()} {s.siteNameHi} ({s.siteNameEn})। सर्वाधिकार सुरक्षित।</div>
+          <div className="foot-copy">
+            © {new Date().getFullYear()} {s.siteNameHi} ({s.siteNameEn})। सर्वाधिकार सुरक्षित।
+            <span className="foot-credit">Designed By: Ankit Sukhija (<a href="mailto:ankit03992@gmail.com">ankit03992@gmail.com</a>)</span>
+          </div>
         </div>
       </div>
     </footer>
