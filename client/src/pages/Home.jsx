@@ -4,7 +4,7 @@ import Icon from '../components/Icon.jsx';
 import { ContactForm } from '../components/ContactModal.jsx';
 import { useSite } from '../SiteContext.jsx';
 import { api } from '../api.js';
-import { addDays, dayOfWeek, hiDate, hiDay, hiDayMonth, hiMonth, humanSize, HI_DAYS_SHORT, HI_MONTHS } from '../lib/hindi.js';
+import { addDays, dayOfWeek, hiDate, hiDay, hiDayMonth, hiMonth, HI_DAYS_SHORT, HI_MONTHS } from '../lib/hindi.js';
 
 /* ---------- last N days as clay chips */
 function DateStrip({ home }) {
@@ -86,18 +86,13 @@ function Hero({ home, dates }) {
           <span className="pill"><i className="dot" />{isToday ? 'आज की ताज़ा ख़बर' : 'नवीनतम अंक'}</span>
           <h1 className="hero-date">{hiDayMonth(latest.date)}<small>{latest.date.slice(0, 4)} · {hiDay(latest.date)}</small></h1>
           {latest.title && <p className="hero-title">✨ {latest.title}</p>}
-          <div className="hero-facts">
-            <div className="fact"><b>{latest.pages || '–'}</b><small>पेज</small></div>
-            <div className="fact"><b>{home.total}</b><small>कुल अंक</small></div>
-            <div className="fact"><b>{latest.fileSize ? humanSize(latest.fileSize).replace(' ', '') : '–'}</b><small>PDF</small></div>
-          </div>
-          <div className="hero-actions">
-            <Link className="btn btn-primary" to={`/epaper/${latest.date}`}>
-              <Icon name="book" size={24} /><span className="txt">आज का अख़बार पढ़ें<small>पन्ना पलटें, ज़ूम करें, ख़बर क्लिप करें</small></span><Icon name="arrow" />
+          <div className="hero-cta">
+            <Link className="hero-cta-main" to={`/epaper/${latest.date}`}>
+              <span className="hero-cta-ic"><Icon name="book" size={26} /></span>
+              <span className="hero-cta-txt"><b>आज का अख़बार पढ़ें</b><small>{latest.pages ? `${latest.pages} पेज · ` : ''}कुल {home.total} अंक</small></span>
+              <Icon name="arrow" />
             </Link>
-            <a className="btn btn-light" href={latest.downloadUrl}>
-              <Icon name="download" size={24} /><span className="txt">PDF डाउनलोड करें<small>पूरा अख़बार एक फ़ाइल में</small></span>
-            </a>
+            <a className="hero-cta-dl" href={latest.downloadUrl} title="PDF डाउनलोड करें" aria-label="PDF डाउनलोड करें"><Icon name="download" size={22} /></a>
           </div>
           {prev && <Link className="hero-prev" to={`/epaper/${prev.date}`}>← पिछला अंक · {hiDate(prev.date)}</Link>}
         </div>
