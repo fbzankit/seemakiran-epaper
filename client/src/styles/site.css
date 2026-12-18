@@ -69,9 +69,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto; min-width: 0; }
 .brand-id { display: inline-flex; align-items: center; gap: 6px; }
 @media (min-width: 480px) { .brand-id { gap: 10px; } }
-.brand-word-wrap { position: relative; display: inline-block; padding-top: 16px; }
-.brand-ribbon { position: absolute; top: 0; right: 0; background: var(--red-d); color: #fff; font-size: 9px; font-weight: 800; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
-@media (min-width: 480px) { .brand-word-wrap { padding-top: 20px; } .brand-ribbon { font-size: 11px; padding: 4px 12px; } }
+.brand-word-wrap { position: relative; display: inline-block; padding-top: 26px; }
+.brand-ribbon { position: absolute; top: 0; right: 0; background: var(--red); color: #fff; font-size: 8px; font-weight: 800; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+@media (min-width: 480px) { .brand-word-wrap { padding-top: 30px; } .brand-ribbon { font-size: 10px; padding: 4px 11px; } }
 .is-reader .brand-ribbon { display: none; }
 .brand-mark { width: 48px; height: 48px; flex: none; border-radius: 16px; display: grid; place-items: center; background: var(--red); color: #fff; font: 26px/1 var(--display); box-shadow: 5px 6px 14px rgba(224, 22, 30, .35), inset 3px 3px 7px rgba(255, 255, 255, .4), inset -4px -4px 8px rgba(0, 0, 0, .2); padding-top: 4px; }
 .brand-text { display: flex; flex-direction: column; line-height: 1; min-width: 0; }
