@@ -278,7 +278,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .form-msg.is-ok { color: #0f6a37; background: var(--mint); } .form-msg.is-err { color: var(--red-d); background: var(--red-soft); }
 
 /* ---------------------------------------------------------------- footer */
-.site-foot { margin-top: 30px; padding: 0 0 100px; }
+.site-foot { margin-top: 30px; padding: 0 0 130px; }
 .foot-card { padding: 30px 24px; border-radius: var(--r-xl); background: #2e2420; color: #e3d6cb; box-shadow: 14px 16px 34px rgba(60, 30, 15, .3), inset 4px 4px 10px rgba(255, 255, 255, .08), inset -6px -6px 14px rgba(0, 0, 0, .3); }
 .foot-in { display: grid; gap: 26px; }
 @media (min-width: 768px) { .foot-in { grid-template-columns: 2fr 1fr 1fr; } .foot-card { padding: 40px; } }
@@ -294,7 +294,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .foot-col h3 { color: #fff; margin: 0 0 4px; font-size: 17px; }
 .foot-col a, .foot-col span { text-decoration: none; display: flex; gap: 8px; align-items: flex-start; }
 .foot-col a:hover { color: #fff; }
-.foot-copy { border-top: 1px solid #4a3c35; margin-top: 26px; padding-top: 18px; font-size: 13px; color: #a8998e; display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: space-between; }
+.foot-copy { border-top: 1px solid #4a3c35; margin-top: 26px; padding-top: 18px; padding-right: 86px; font-size: 13px; color: #a8998e; display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: space-between; }
+@media (min-width: 640px) { .foot-copy { padding-right: 0; } }
 .foot-credit a { color: #a8998e; }
 .foot-credit a:hover { color: #fff; }
 
