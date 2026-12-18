@@ -31,8 +31,10 @@ export default function Header({ latestDate }) {
           <Link className="brand" to="/" onClick={close}>
             <span className="brand-id">
               {!s.logoUrl && <span className="brand-mark has-img" aria-hidden="true"><img src="/brand/emblem.png" alt="" /></span>}
-              {s.logoUrl ? <img src={s.logoUrl} alt={s.siteNameHi} className="brand-logo" /> : <img className="brand-word" src="/brand/wordmark.png" alt={`${s.siteNameHi || 'सीमा किरण'} — ${s.tagline || ''}`} />}
-              <span className="brand-ribbon">1981 से स्थापित</span>
+              <span className="brand-word-wrap">
+                {s.logoUrl ? <img src={s.logoUrl} alt={s.siteNameHi} className="brand-logo" /> : <img className="brand-word" src="/brand/wordmark.png" alt={`${s.siteNameHi || 'सीमा किरण'} — ${s.tagline || ''}`} />}
+                <span className="brand-ribbon">1981 से स्थापित</span>
+              </span>
             </span>
           </Link>
           <nav className="mainnav" aria-label="मुख्य">{links()}</nav>
