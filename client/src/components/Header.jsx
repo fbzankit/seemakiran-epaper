@@ -34,7 +34,7 @@ export default function Header({ latestDate }) {
                 <span className="brand-mark has-img" aria-hidden="true"><img src="/brand/emblem.png" alt="" /></span>
                 <img className="brand-word" src="/brand/wordmark.png" alt={`${s.siteNameHi || 'सीमा किरण'} — ${s.tagline || ''}`} />
               </>)}
-              <span className="brand-est">1981 से स्थापित</span>
+              <span className="brand-est"><span className="brand-est-full">1981 से स्थापित</span><span className="brand-est-short">1981</span></span>
             </span>
           </Link>
           <nav className="mainnav" aria-label="मुख्य">{links()}</nav>
