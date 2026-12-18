@@ -2,14 +2,8 @@ import { Link } from 'react-router-dom';
 import Icon from './Icon.jsx';
 import { useSite } from '../SiteContext.jsx';
 
-const DESIGNER_EMAIL = 'ankit03992@gmail.com';
-
 export default function Footer() {
-  const { settings: s, openContact, waLink, telLink, toast } = useSite();
-  const copyDesignerEmail = async (e) => {
-    try { await navigator.clipboard.writeText(DESIGNER_EMAIL); toast('ईमेल कॉपी हो गया: ' + DESIGNER_EMAIL); }
-    catch (_) { e.preventDefault(); prompt('ईमेल कॉपी करें', DESIGNER_EMAIL); }
-  };
+  const { settings: s, openContact, openDesignerContact, waLink, telLink } = useSite();
   return (
     <footer className="site-foot">
       <div className="wrap">
@@ -41,7 +35,7 @@ export default function Footer() {
           </div>
           <div className="foot-copy">
             © {new Date().getFullYear()} {s.siteNameHi} ({s.siteNameEn})। सर्वाधिकार सुरक्षित।
-            <span className="foot-credit">Designed By: <a href={`mailto:${DESIGNER_EMAIL}`} onClick={copyDesignerEmail}>Ankit Sukhija</a></span>
+            <span className="foot-credit">Designed By: <a href="#designer-contact" onClick={(e) => { e.preventDefault(); openDesignerContact(); }}>Ankit Sukhija</a></span>
           </div>
         </div>
       </div>

@@ -8,6 +8,7 @@ export function SiteProvider({ children }) {
   const [settings, setSettings] = useState(null);
   const [toastMsg, setToastMsg] = useState('');
   const [contactOpen, setContactOpen] = useState(false);
+  const [designerContactOpen, setDesignerContactOpen] = useState(false);
   const t = useRef();
 
   useEffect(() => { api('/settings').then(setSettings).catch(() => setSettings({})); }, []);
@@ -23,7 +24,7 @@ export function SiteProvider({ children }) {
   const telLink = `tel:${s.telNumber || ''}`;
 
   return (
-    <Ctx.Provider value={{ settings: s, loaded: !!settings, toast, toastMsg, contactOpen, openContact: () => setContactOpen(true), closeContact: () => setContactOpen(false), waLink, telLink }}>
+    <Ctx.Provider value={{ settings: s, loaded: !!settings, toast, toastMsg, contactOpen, openContact: () => setContactOpen(true), closeContact: () => setContactOpen(false), designerContactOpen, openDesignerContact: () => setDesignerContactOpen(true), closeDesignerContact: () => setDesignerContactOpen(false), waLink, telLink }}>
       {children}
     </Ctx.Provider>
   );

@@ -4,6 +4,7 @@ import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import Fab from './Fab.jsx';
 import ContactModal from './ContactModal.jsx';
+import DesignerContactModal from './DesignerContactModal.jsx';
 import { useSite } from '../SiteContext.jsx';
 import { api } from '../api.js';
 
@@ -29,6 +30,7 @@ export default function Layout() {
       {!reader && <Footer />}
       <Fab />
       <ContactModal />
+      <DesignerContactModal />
       <div className={'toast' + (toastMsg ? ' show' : '')} role="status" aria-live="polite">{toastMsg}</div>
     </>
   );

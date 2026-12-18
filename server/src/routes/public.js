@@ -121,5 +121,34 @@ r.post('/contact', contactLimiter, async (req, res) => {
   res.json({ ok: true, message: `धन्यवाद ${name}! आपका संदेश हमें मिल गया है। हम जल्द संपर्क करेंगे।` });
 });
 
+const DESIGNER_EMAIL = 'ankit03992@gmail.com';
+const designerContactLimiter = rateLimit({ windowMs: 60 * 60 * 1000, limit: 5, standardHeaders: true, legacyHeaders: false, message: { message: 'बहुत अधिक संदेश। कृपया कुछ देर बाद प्रयास करें।' } });
+
+r.post('/designer-contact', designerContactLimiter, async (req, res) => {
+  const b = req.body || {};
+  if (b.website) return res.json({ ok: true, message: 'धन्यवाद!' }); // honeypot
+  const name = String(b.name || '').trim().slice(0, 120);
+  const email = String(b.email || '').trim().slice(0, 190);
+  const phone = String(b.phone || '').trim().slice(0, 20);
+  const message = String(b.message || '').trim().slice(0, 3000);
+  if (name.length < 2) throw new HttpError(422, 'कृपया अपना नाम लिखें।');
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new HttpError(422, 'कृपया सही ईमेल लिखें।');
+  if (phone && !/^[0-9+\-\s]{7,20}$/.test(phone)) throw new HttpError(422, 'कृपया सही मोबाइल नंबर लिखें।');
+  if (message.length < 5) throw new HttpError(422, 'कृपया अपना संदेश लिखें।');
+
+  const s = await getSettings();
+  const rows = { 'नाम': name, 'ईमेल': email, 'मोबाइल': phone || '—', 'साइट': s.siteNameHi || '', 'समय': new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) };
+  const html = `<div style="font-family:Arial,sans-serif;max-width:560px"><h2 style="color:#a3161a;margin:0 0 12px">नया संपर्क — Designed By लिंक (${escapeHtml(s.siteNameHi || '')})</h2>
+<table cellpadding="8" style="border-collapse:collapse;width:100%;font-size:14px">${Object.entries(rows).map(([k, v]) => `<tr><td style="border-bottom:1px solid #eee;color:#666;width:110px">${k}</td><td style="border-bottom:1px solid #eee"><b>${escapeHtml(v)}</b></td></tr>`).join('')}</table>
+<p style="white-space:pre-wrap;background:#faf6ef;padding:14px;border-radius:8px;font-size:15px;line-height:1.6">${escapeHtml(message)}</p></div>`;
+  try {
+    await sendMail(s, { to: DESIGNER_EMAIL, subject: `वेबसाइट पूछताछ — ${name}`, html, replyTo: email });
+  } catch (e) {
+    console.error('Designer contact mail failed:', e.message);
+    throw new HttpError(502, 'संदेश भेजने में समस्या हुई। कृपया दोबारा प्रयास करें।');
+  }
+  res.json({ ok: true, message: `धन्यवाद ${name}! आपका संदेश भेज दिया गया है।` });
+});
+
 export default r;
 export { hiDate };
