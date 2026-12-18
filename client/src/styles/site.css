@@ -68,9 +68,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .headbar { position: relative; display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 16px; border-radius: 26px; background: rgba(248, 242, 235, .88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: var(--clay); }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto; min-width: 0; }
 .brand-id { display: inline-flex; align-items: center; gap: 6px; }
-@media (min-width: 480px) { .brand-id { gap: 14px; } }
-.brand-ribbon { position: absolute; top: 0; right: 0; background: var(--red-d); color: #fff; font-size: 9px; font-weight: 800; padding: 6px 14px 6px 12px; border-radius: 0 26px 0 14px; white-space: nowrap; }
-@media (min-width: 480px) { .brand-ribbon { font-size: 11px; padding: 8px 18px 8px 16px; } }
+@media (min-width: 480px) { .brand-id { gap: 10px; } }
+.brand-ribbon { align-self: flex-start; margin-top: -2px; background: var(--red-d); color: #fff; font-size: 9px; font-weight: 800; padding: 3px 8px; border-radius: 8px; white-space: nowrap; }
+@media (min-width: 480px) { .brand-ribbon { font-size: 10px; padding: 4px 10px; margin-top: -4px; } }
 .is-reader .brand-ribbon { display: none; }
 .brand-mark { width: 48px; height: 48px; flex: none; border-radius: 16px; display: grid; place-items: center; background: var(--red); color: #fff; font: 26px/1 var(--display); box-shadow: 5px 6px 14px rgba(224, 22, 30, .35), inset 3px 3px 7px rgba(255, 255, 255, .4), inset -4px -4px 8px rgba(0, 0, 0, .2); padding-top: 4px; }
 .brand-text { display: flex; flex-direction: column; line-height: 1; min-width: 0; }
