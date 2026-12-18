@@ -67,9 +67,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .site-head { position: sticky; top: 0; z-index: 40; padding: 12px 0 6px; }
 .headbar { display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 16px; border-radius: 26px; background: rgba(248, 242, 235, .88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: var(--clay); }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto; min-width: 0; }
-.brand-id { display: inline-flex; align-items: center; gap: 8px; }
-@media (min-width: 480px) { .brand-id { gap: 12px; } }
-.brand-est { flex: none; background: var(--red); color: #fff; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px; white-space: nowrap; box-shadow: 0 3px 8px rgba(224, 22, 30, .35); }
+.brand-id { display: inline-flex; align-items: center; gap: 12px; }
+.brand-wordwrap { position: relative; display: inline-flex; }
+.brand-est { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); margin-bottom: 6px; background: var(--red); color: #fff; font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 999px; white-space: nowrap; box-shadow: 0 3px 8px rgba(224, 22, 30, .35); }
 @media (min-width: 480px) { .brand-est { font-size: 11px; padding: 4px 10px; } }
 .brand-est-full { display: none; }
 .brand-est-short { display: inline; }
